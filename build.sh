@@ -23,7 +23,7 @@ java -ea -cp "$TEMP:$ZIP" cn.flow.book.Tests
 [[ ${1:-} != test ]] || exit 0
 "$BT/aapt2" compile --dir res -o "$TEMP/res.zip"
 "$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml "$TEMP/res.zip" -o "$TEMP/base.apk"
-javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$JAR" -cp "$ZIP" -d "$TEMP/classes" "$SRC"/*.java
+javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$JAR:$BT/core-lambda-stubs.jar" -cp "$ZIP" -d "$TEMP/classes" "$SRC"/*.java
 "$BT/d8" --release --min-api 29 --lib "$JAR" --output "$TEMP" "$TEMP"/classes/cn/flow/book/*.class "$ZIP"
 cp NOTICE-zip4j.txt "$TEMP/"
 (cd "$TEMP"; jar uf base.apk classes.dex NOTICE-zip4j.txt)
